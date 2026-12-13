@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>FRANASYL – VENTURES</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f5f6f8;--surface:#ffffff;--ink:#15171c;--muted:#566070;--line:#d9dde4;
+  --c:#0096d1;--m:#d62f86;--y:#f0bd00;--k:#15171c;
+  --head:"Bricolage Grotesque","Arial Black",system-ui,sans-serif;
+  --body:"Figtree",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  color-scheme:light;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f1115;--surface:#171a20;--ink:#eef0f4;--muted:#9aa4b4;--line:#2a2f39;--c:#2cb7ee;--m:#f05aa6;--y:#ffd21f;--k:#eef0f4;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1115;--surface:#171a20;--ink:#eef0f4;--muted:#9aa4b4;--line:#2a2f39;--c:#2cb7ee;--m:#f05aa6;--y:#ffd21f;--k:#eef0f4;color-scheme:dark}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:calc(72px + env(safe-area-inset-top,0px));height:auto}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.05rem/1.6 var(--body);-webkit-text-size-adjust:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--c);outline-offset:3px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:var(--head);line-height:1.08;margin:0}
+h2{font-size:clamp(1.9rem,5vw,2.8rem);font-weight:800;letter-spacing:-.02em}
+section{padding:72px 0}
+.lead{color:var(--muted);max-width:60ch;margin:12px 0 0}
+
+/* header */
+header{position:sticky;top:0;z-index:20;background:var(--surface);border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--surface);z-index:21}
+.bar{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font:800 1.25rem var(--head);text-decoration:none;display:flex;align-items:center;gap:10px}
+.dots{display:inline-grid;grid-template-columns:1fr 1fr;gap:2px;width:20px;height:20px}
+.dots i{border-radius:50%}.dots i:nth-child(1){background:var(--c)}.dots i:nth-child(2){background:var(--m)}.dots i:nth-child(3){background:var(--y)}.dots i:nth-child(4){background:var(--k)}
+nav ul{list-style:none;display:flex;gap:4px;margin:0;padding:0}
+nav a{display:block;padding:10px 14px;border-radius:8px;text-decoration:none;font-weight:600;font-size:.97rem;color:var(--muted)}
+nav a:hover{color:var(--ink);background:var(--bg)}
+nav a.active{color:var(--ink);box-shadow:inset 0 -3px 0 var(--m)}
+.burger{display:none;background:none;border:1px solid var(--line);border-radius:8px;width:44px;height:44px;color:var(--ink);cursor:pointer}
+.burger span,.burger span::before,.burger span::after{display:block;width:20px;height:2px;background:currentColor;margin:auto;position:relative;transition:transform .2s}
+.burger span::before,.burger span::after{content:"";position:absolute;left:0}
+.burger span::before{top:-6px}.burger span::after{top:6px}
+@media (max-width:760px){
+  .burger{display:block}
+  nav{position:absolute;left:0;right:0;top:100%;background:var(--surface);border-bottom:1px solid var(--line);display:none}
+  nav.open{display:block}
+  nav ul{flex-direction:column;padding:8px 20px 16px}
+  nav a{padding:14px 12px;font-size:1.05rem}
+  nav a.active{box-shadow:inset 4px 0 0 var(--m)}
+}
+
+/* hero */
+.hero{padding:64px 0 72px;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.3fr .7fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(2.6rem,8vw,5rem);font-weight:800;letter-spacing:-.03em}
+.hero p{font-size:1.2rem;color:var(--muted);max-width:44ch;margin:20px 0 28px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-block;padding:14px 22px;border-radius:8px;font-weight:600;text-decoration:none;border:2px solid var(--ink)}
+.btn.main{background:var(--ink);color:var(--bg)}
+.btn:hover{transform:translateY(-2px)}
+.swatch{position:relative;aspect-ratio:1;max-width:320px;width:100%;justify-self:center}
+.swatch div{position:absolute;width:62%;aspect-ratio:1;border-radius:50%;mix-blend-mode:multiply}
+.swatch .a{background:var(--c);left:0;top:0}.swatch .b{background:var(--m);right:0;top:8%}.swatch .d{background:var(--y);left:19%;bottom:0}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .swatch div{mix-blend-mode:screen;opacity:.85}}
+:root[data-theme="dark"] .swatch div{mix-blend-mode:screen;opacity:.85}
+@media (max-width:760px){.hero .wrap{grid-template-columns:1fr}.swatch{max-width:200px;order:-1;justify-self:start}}
+
+/* services */
+#services{background:var(--surface);border-block:1px solid var(--line)}
+.list{margin-top:36px;display:grid;grid-template-columns:repeat(2,1fr);gap:0 48px}
+.svc{padding:22px 0 22px 20px;border-top:1px solid var(--line);border-left:6px solid var(--tone)}
+.svc:nth-child(4n+1){--tone:var(--c)}.svc:nth-child(4n+2){--tone:var(--m)}.svc:nth-child(4n+3){--tone:var(--y)}.svc:nth-child(4n){--tone:var(--k)}
+.svc h3{font-size:1.3rem;font-weight:700}
+.svc p{margin:6px 0 0;color:var(--muted);font-size:1rem}
+@media (max-width:760px){.list{grid-template-columns:1fr}}
+
+/* info */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:28px;margin-top:36px}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:26px}
+.box h3{font-size:1.2rem;margin-bottom:12px}
+.hours{width:100%;border-collapse:collapse}
+.hours td{padding:9px 0;border-bottom:1px solid var(--line)}
+.hours td:last-child{text-align:right;font-weight:600}
+.hours tr:last-child td{border:0}
+.tel{display:block;font:700 1.3rem var(--head);text-decoration:none;padding:6px 0}
+.tel:hover{color:var(--m)}
+
+/* team */
+.team{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px;margin-top:36px}
+.avatar{aspect-ratio:1;border-radius:12px;display:grid;place-items:center;font:800 3rem var(--head);color:#fff;margin-bottom:14px}
+.mem:nth-child(4n+1) .avatar{background:var(--c)}.mem:nth-child(4n+2) .avatar{background:var(--m)}.mem:nth-child(4n+3) .avatar{background:#c99a00}.mem:nth-child(4n) .avatar{background:#2b303b}
+.mem h3{font-size:1.15rem}.mem p{margin:2px 0 0;color:var(--muted);font-size:.96rem}
+
+footer{padding:28px 0;border-top:1px solid var(--line);color:var(--muted);font-size:.95rem}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn:hover{transform:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#home"><span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span>FRANASYL VENTURES</a>
+    <button class="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span></button>
+    <nav id="menu" aria-label="Main">
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#hours">Hours</a></li>
+        <li><a href="#contact">Location &amp; Phone</a></li>
+        <li><a href="#team">Team</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section id="home" class="hero">
+  <div class="wrap">
+    <div>
+      <h1>Fast Printing &amp; Reliable Tech Solutions.</h1>
+      <p>From typesetting and printing to computer repair and CCTV, everything your office or school needs is under one roof.</p>
+      <div class="btns"><a class="btn main" href="#services">See our services</a><a class="btn" href="#contact">Call or visit</a></div>
+    </div>
+    <div class="swatch" aria-hidden="true"><div class="a"></div><div class="b"></div><div class="d"></div></div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="wrap">
+    <h2>Services</h2>
+    <p class="lead">Print, office and IT work handled by one team.</p>
+    <div class="list">
+      <div class="svc"><h3>Typesetting</h3><p>Clean page layout for books, brochures, reports and forms.</p></div>
+      <div class="svc"><h3>Printing</h3><p>Colour and black-and-white printing in any quantity.</p></div>
+      <div class="svc"><h3>Photocopying</h3><p>Fast, sharp copies for documents and certificates.</p></div>
+      <div class="svc"><h3>Other services</h3><p>Passport size images, lamination, combining and more.</p></div>
+      <div class="svc"><h3>Online Services</h3><p>School applications, passport applications, all online forms, etc.</p></div>
+      <div class="svc"><h3>Computer Literacy Training</h3><p>Hands-on lessons for beginners, students and staff.</p></div>
+      <div class="svc"><h3>Office Machines</h3><p>Supply and servicing of copiers, printers and other equipment.</p></div>
+      <div class="svc"><h3>Computer Repair &amp; Upgrades</h3><p>Fixes for slow, damaged or outdated laptops and desktops.</p></div>
+      <div class="svc"><h3>Graphic Design</h3><p>Logos, flyers, banners, cards and other branded material.</p></div>
+      <div class="svc"><h3>CCTV Installation &amp; Networking</h3><p>Camera systems and wired or wireless office networks.</p></div>
+      <div class="svc"><h3>Software Installation &amp; Data Recovery</h3><p>Set up the programs you need and retrieve lost files.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="hours">
+  <div class="wrap">
+    <h2>Working hours &amp; days</h2>
+    <p class="lead">We work from Monday-Sunday.</p>
+    <div class="grid">
+      <div class="box">
+        <h3>Opening times</h3>
+        <table class="hours">
+          <tr><td>Monday – Friday</td><td>6:30 am – 9:00 pm</td></tr>
+          <tr><td>Saturday</td><td>8:00 am – 7:00 pm</td></tr>
+          <tr><td>Sunday</td><td>1:00 pm – 7:00 pm</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" style="background:var(--surface);border-block:1px solid var(--line)">
+  <div class="wrap">
+    <h2>Location &amp; telephone</h2>
+    <div class="grid">
+      <div class="box">
+        <h3>Find us</h3>
+        <p style="margin:0">Opposite former MPs Dominic Azimbes House<br>GARU, UPPER EAST REGION<br>GHANA</p>
+      </div>
+      <div class="box">
+        <h3>Call us</h3>
+        <a class="tel" href="tel:+233243531241">+233 24 353 1241</a>
+        <a class="tel" href="tel:+233200700441">+233 20 070 0441</a>
+        <a class="tel" href="tel:+233547497998">+233 54 749 7998</a>
+        <a class="tel" href="tel:+233246190843">+233 24 619 0843</a>
+        <a class="tel" href="mailto:franasyl@gmail.com?subject=Enquiry%20from%20website" target="_top">franasyl@gmail.com</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="team">
+  <div class="wrap">
+    <h2>Our team</h2>
+    <p class="lead">Below is our team.</p>
+    <div class="team">
+      <div class="mem"><div class="avatar">A</div><h3>AKADIGIBAH FRANCIS</h3><p>CEO</p></div>
+      <div class="mem"><div class="avatar">B</div><h3>AKADIGIBAH NICHOLAS</h3><p>MANAGER &amp; Typesetter</p></div>
+      <div class="mem"><div class="avatar">C</div><h3>AKADIGIBAH MARTIN</h3><p>Print Operator</p></div>
+      <div class="mem"><div class="avatar">D</div><h3>ISSIFU ABDULLAH</h3><p>IT Technician &amp; Trainer</p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">© <span id="yr">2026</span> FRANASYL VENTURES. All rights reserved.</div></footer>
+
+<script>
+(function(){
+  var nav=document.getElementById('menu'),btn=document.querySelector('.burger');
+  var links=[].slice.call(nav.querySelectorAll('a'));
+  btn.addEventListener('click',function(){
+    var o=nav.classList.toggle('open');btn.setAttribute('aria-expanded',o);
+  });
+  links.forEach(function(a){a.addEventListener('click',function(){nav.classList.remove('open');btn.setAttribute('aria-expanded',false)})});
+  var ids=links.map(function(a){return a.getAttribute('href').slice(1)});
+  function spy(){
+    var pos=window.scrollY+120,cur=ids[0];
+    ids.forEach(function(id){var el=document.getElementById(id);if(el&&el.offsetTop<=pos)cur=id});
+    if(window.innerHeight+window.scrollY>=document.body.scrollHeight-4)cur=ids[ids.length-1];
+    links.forEach(function(a){a.classList.toggle('active',a.getAttribute('href')==='#'+cur)});
+  }
+  window.addEventListener('scroll',spy,{passive:true});window.addEventListener('resize',spy);spy();
+  document.getElementById('yr').textContent=new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
+
